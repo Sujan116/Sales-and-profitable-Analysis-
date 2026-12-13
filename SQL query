@@ -1,0 +1,26 @@
+-- 1. Total profit by region
+SELECT Region, SUM(Profit) AS total_profit
+FROM sales
+GROUP BY Region
+ORDER BY total_profit DESC;
+
+-- 2. Profit by product with share of total (East)
+SELECT Product,
+       SUM(Profit) AS total_profit,
+       ROUND((100.0 * SUM(Profit) / SUM(SUM(Profit)) OVER ())::numeric, 2) AS share_pct
+FROM sales
+WHERE Region = 'East'
+GROUP BY Product
+ORDER BY total_profit DESC;
+
+-- 3. Sales by category and discount
+SELECT Category, Discount, SUM(Sales) AS total_sales
+FROM sales
+GROUP BY Category, Discount
+ORDER BY Category, Discount;
+
+-- 4. Orders by payment mode
+SELECT PaymentMode, COUNT(CustomerName) AS orders
+FROM sales
+GROUP BY PaymentMode
+ORDER BY orders DESC;
